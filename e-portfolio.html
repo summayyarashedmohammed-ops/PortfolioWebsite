@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Learning Portfolio — Home</title>
+  <meta name="description" content="A light-elegant e-portfolio showcasing academic progress, weekly tasks, learning techniques, achievements, and contact information."/>
+  <style>
+    :root{
+      --bg:#fbfbfd;
+      --card:#ffffff;
+      --muted:#6b6f76;
+      --accent:#b8d7ff; /* pale blue */
+      --accent-2:#f7d9ea; /* soft pink */
+      --glass: rgba(255,255,255,0.7);
+      --glass-2: rgba(248,250,253,0.6);
+      --shadow: 0 6px 22px rgba(24,39,75,0.08);
+      --glass-border: rgba(0,0,0,0.05);
+      --radius: 14px;
+      font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 600px at -10% 10%, #f7fbff 0%, transparent 12%),
+        radial-gradient(900px 450px at 110% 90%, #fff6f8 0%, transparent 12%),
+        var(--bg);
+      font-size:16px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:36px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    /* container */
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px;
+      border-radius:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      box-shadow: 0 12px 40px rgba(35,50,80,0.06);
+      border: 1px solid var(--glass-border);
+      overflow:hidden;
+    }
+
+    header.top{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:22px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+
+    /* small abstract logo */
+    .logo{
+      width:68px;
+      height:68px;
+      border-radius:12px;
+      background: linear-gradient(135deg,var(--accent) 0%, rgba(255,255,255,0) 100%);
+      box-shadow: 0 6px 20px rgba(77,102,145,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#11436b;
+      font-size:20px;
+      border:1px solid rgba(17,67,107,0.06);
+    }
+
+    .title h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.2px;
+      color:#0f1f2b;
+      font-weight:700;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+    .title p{
+      margin:2px 0 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* top right meta */
+    .meta{
+      text-align:right;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .meta strong{color:#0f1f2b; font-weight:700}
+
+    /* nav */
+    nav.navbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:12px;
+      margin-bottom:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(250,251,255,0.9), rgba(255,255,255,0.7));
+      border:1px solid rgba(17,67,107,0.04);
+      box-shadow:var(--shadow);
+    }
+    .nav-list{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+
+    .nav-btn{
+      background:transparent;
+      border:0;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:600;
+      color:#0f1f2b;
+      cursor:pointer;
+      transition:all .22s ease;
+      outline:none;
+      font-size:14px;
+    }
+    .nav-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 8px 20px rgba(17,67,107,0.06);
+      background:var(--glass-2);
+    }
+    .nav-btn.active{
+      background:linear-gradient(180deg,#e6f3ff,#f8fbff);
+      border:1px solid rgba(17,67,107,0.08);
+      box-shadow: 0 10px 26px rgba(88,129,172,0.06);
+      color:#08324a;
+    }
+
+    /* content area */
+    .content{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+
+    .main{
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.9));
+      padding:22px;
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      border:1px solid var(--glass-border);
+      min-height:480px;
+      overflow:auto;
+    }
+
+    .aside{
+      position:relative;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(252,252,254,0.6));
+      border:1px solid rgba(15,31,43,0.03);
+      box-shadow:0 8px 24px rgba(20,40,70,0.03);
+      height:min-content;
+    }
+
+    /* hero */
+    .hero{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .hero .greeting{
+      flex:1;
+    }
+    .greeting h2{margin:0;font-size:20px;color:#0b2a3a}
+    .greeting p{margin:8px 0 0;color:var(--muted)}
+
+    .hero .badge{
+      background:linear-gradient(180deg, #fff, #fbfdff);
+      border-radius:12px;
+      padding:10px 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid rgba(15,31,43,0.04);
+      box-shadow:0 6px 16px rgba(15,31,43,0.04);
+    }
+    .badge strong{display:block;font-size:14px;color:#08324a}
+    .badge span{display:block;font-size:12px;color:var(--muted)}
+
+    /* section cards */
+    section.card{
+      margin-bottom:16px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,252,0.95));
+      border:1px solid rgba(12,25,40,0.03);
+    }
+    .card h3{
+      margin:0 0 12px 0;
+      font-size:16px;
+      color:#08324a;
+    }
+    .muted{color:var(--muted); font-size:14px}
+
+    /* About me layout */
+    .profile{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .avatar{
+      width:96px;
+      height:96px;
+      border-radius:14px;
+      background: linear-gradient(180deg,#ffffff,#f4f8ff);
+      border:1px solid rgba(10,30,50,0.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#0b2a3a;
+      font-size:28px;
+      box-shadow:0 8px 20px rgba(15,31,43,0.03);
+    }
+
+    .pill-list{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .pill{
+      background:#fff;
+      border:1px solid rgba(10,30,50,0.04);
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* tables */
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+    }
+    table thead th{
+      text-align:left;
+      padding:10px 8px;
+      font-size:13px;
+      color:#08324a;
+      border-bottom:1px dashed rgba(10,30,50,0.06);
+    }
+    table tbody td{
+      padding:10px 8px;
+      color:var(--muted);
+      border-bottom:1px dashed rgba(10,30,50,0.03);
+    }
+
+    /* achievements cards */
+    .cert{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:10px;
+      padding:10px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(240,247,255,0.7), rgba(255,250,252,0.6));
+      border:1px solid rgba(15,31,43,0.03);
+    }
+    .cert .icon{
+      width:52px;height:52px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg,var(--accent),#eaf6ff);
+      font-weight:700;color:#08324a;border:1px solid rgba(17,67,107,0.06)
+    }
+    .cert .info h4{margin:0;font-size:14px;color:#08324a}
+    .cert .info p{margin:4px 0 0 0;font-size:13px;color:var(--muted)}
+
+    /* contact form */
+    .contact-form input,.contact-form textarea{
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid rgba(15,31,43,0.06);
+      background:transparent;
+      font-size:14px;
+      color:#0f1f2b;
+      margin-bottom:10px;
+      resize:vertical;
+    }
+    .contact-form button{
+      padding:10px 14px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      background:linear-gradient(90deg,#64a8ff,#b2d9ff);
+      color:white;
+      box-shadow:0 8px 18px rgba(100,140,200,0.14);
+    }
+
+    /* footer */
+    footer{
+      margin-top:20px;
+      font-size:13px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .content{grid-template-columns:1fr; padding-bottom:20px}
+      .aside{order:2}
+      .main{order:1}
+    }
+
+    /* small utilities */
+    .small{font-size:13px;color:var(--muted)}
+    .muted-cta{color:#0b2a3a; font-weight:600}
+    .hide{display:none}
+    .show{display:block}
+    .fade-in { animation: fadeIn .42s ease both }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="site-title">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LP</div>
+        <div class="title">
+          <h1 id="site-title">Your-name’s Learning Portfolio</h1>
+          <p class="small">A concise showcase of learning, growth and achievements</p>
+        </div>
+      </div>
+
+      <div class="meta" aria-hidden="false">
+        <div><strong id="student-name">Your Name</strong></div>
+        <div class="small">HCT ID: <span id="hct-id">(Insert your HCT student ID here)</span></div>
+        <div class="small">Course: <span id="course-name">(e.g., Effective Learning and Development)</span> • CRN: <span id="crn">(Insert your course CRN number)</span></div>
+      </div>
+    </header>
+
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="nav-list" role="tablist" aria-orientation="horizontal">
+        <button class="nav-btn active" role="tab" aria-selected="true" data-target="home">Home</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-target="about">About Me</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-target="weekly">Weekly Tasks</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-target="techniques">Effective Learning</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-target="achievements">Achievements</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-target="conclusion">Conclusion</button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-target="contact">Contact Us</button>
+      </div>
+    </nav>
+
+    <div class="content">
+      <main class="main" id="main-content" tabindex="0">
+        <!-- HOME -->
+        <section id="home" class="card show fade-in" role="tabpanel">
+          <div class="hero">
+            <div class="greeting">
+              <h2>Welcome to My Learning Portfolio!</h2>
+              <p class="muted">This e-portfolio showcases my academic journey, weekly reflections, achievements, and personal growth throughout this course. Explore the pages to learn more about my learning techniques, progress, and future career goals.</p>
+            </div>
+            <div class="badge" aria-hidden="true">
+              <div>
+                <strong>Course</strong>
+                <span class="small">Effective Learning & Development</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Snapshot</h3>
+            <p class="muted">A curated collection of reflections, evidence, and certificates that demonstrate continuous learning and professional readiness for a career in HR.</p>
+
+            <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+              <div style="flex:1;min-width:200px">
+                <h4 style="margin:0 0 8px 0;color:#08324a">Purpose</h4>
+                <p class="small muted">Showcase academic progress, weekly reflections and class activities; highlight skills and achievements; demonstrate commitment to becoming a successful HR professional.</p>
+              </div>
+
+              <div style="flex:1;min-width:200px">
+                <h4 style="margin:0 0 8px 0;color:#08324a">Interests</h4>
+                <p class="small muted">Learning about workplace cultures, helping others, reading, HR tech, and exploring new places.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quick Links</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+              <button class="nav-btn" data-target="about" style="padding:8px 10px">About Me</button>
+              <button class="nav-btn" data-target="weekly" style="padding:8px 10px">Weekly Tasks</button>
+              <button class="nav-btn" data-target="achievements" style="padding:8px 10px">Achievements</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT ME -->
+        <section id="about" class="card hide" role="tabpanel" aria-hidden="true">
+          <h3>About Me</h3>
+          <div class="profile">
+            <div>
+              <p class="muted"><strong>Who Am I?</strong></p>
+              <p>I am a motivated and enthusiastic student majoring in Human Resource Management. I enjoy learning about how organizations support their employees, build strong workplace cultures, and improve performance through teamwork and development. I recognize the importance of effective communication and continuous learning to grow both personally and professionally. I am willing to take on challenges, adapt to new environments, and contribute positively to any team I become part of.</p>
+              
+              <p class="muted"><strong>Purpose of This E-Portfolio</strong></p>
+              <p>   
+                The purpose of this e-portfolio is to:
+                    <ul>
+                        <li>Showcase my academic progress and learning journey.</li>
+                        <li>Present my weekly reflections and class activities.</li>
+                        <li>Demonstrate my commitment to becoming a successful HR professional.</li>
+                    </ul>
+              </p>
+
+              <p class="muted"><strong>My Professional Goals</strong></p>
+              <p>
+                Here are a few goals I am working toward:
+                    <ul>
+                        <li>Develop strong skills in Human Resource Management.</li>
+                        <li>Gain real-world experience through internships or HR projects.</li>
+                        <li>Improve my communication, leadership, and teamwork capabilities.</li>
+                        <li>Learn more about talent development, recruitment, and employee engagement.</li>
+                    </ul>
+              </p>
+
+              <p class="muted"><strong>My Interests</strong></p>
+                <p>
+                    A few interests that represent me:
+                        <ul>
+                            <li>Learning about workplace cultures and diversity.</li>
+                            <li>Helping others improve and achieve their goals.</li>
+                            <li>Reading and discovering new knowledge.</li>
+                            <li>Technology tools used in HR (HRIS systems).</li>
+                            <li>Exploring new places and meeting new people.</li>
+                        </ul>
+                </p>
+
+              <div class="pill-list" aria-hidden="true">
+                <div class="pill">Workplace Culture</div>
+                <div class="pill">Employee Development</div>
+                <div class="pill">HRIS & Analytics</div>
+                <div class="pill">Communication</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+            <div class="card" style="padding:14px">
+              <h4 style="margin-top:0">Professional Goals</h4>
+              <ul class="small muted">
+                <li>Develop strong skills in Human Resource Management.</li>
+                <li>Gain real-world experience through internships or HR projects.</li>
+                <li>Improve communication, leadership, and teamwork skills.</li>
+                <li>Learn talent development, recruitment, and employee engagement strategies.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="padding:14px">
+              <h4 style="margin-top:0">Interests</h4>
+              <ul class="small muted">
+                <li>Exploring workplace cultures and diversity</li>
+                <li>Helping others achieve goals</li>
+                <li>Reading and continuous learning</li>
+                <li>HR technology and analytics</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+ <!-- WEEKLY TASKS -->
+<section id="weekly" class="card hide" role="tabpanel" aria-hidden="true">
+  <h2 style="text-align:center; font-weight:bold;">WEEKLY TASKS</h2>
+  <p class="muted" style="text-align:center;">
+    Each week’s activities and evidence are listed below. Screenshots or task files can be added using the placeholders provided.
+  </p>
+
+  <table aria-label="Weekly tasks table" style="width:100%; border-collapse:collapse; margin-top:12px;">
+    <thead style="background:#f6f8fa;">
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.08);">
+        <th style="padding:10px; text-align:left;">Week</th>
+        <th style="padding:10px; text-align:left;">Task Description</th>
+        <th style="padding:10px; text-align:left;">Evidence / Screenshot</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- Week 1 -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 1 – Lesson 1</strong></td>
+        <td style="padding:10px;">Add a screenshot of the Course Learning Objectives and the Assessment Strategy.</td>
+        <td style="padding:10px;">
+          <img src="week1.jpg" alt="Week 1 Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+          <img src="week.jpg" alt="Week 1 Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Week 2 -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 2 – Lesson 1</strong></td>
+        <td style="padding:10px;">
+          <img src="week2again.jpg"  style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+          <img src="week2againn.jpg"  style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 2 – Lesson 2</strong></td>
+        <td style="padding:10px;">Add a screenshot of your learning style results from the <em>VARK Questionnaire</em>.</td>
+        <td style="padding:10px;">
+          <img src="week2.jpg" alt="VARK Results Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+          <img src="week2less2.jpg" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Week 3 -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 3 – Lesson 1</strong></td>
+        <td style="padding:10px;">Complete the <b>SQ3R Reading Strategy Worksheet</b>. Add a screenshot or upload the completed worksheet.</td>
+        <td style="padding:10px;">
+          <img src="week3less1.jpg" alt="SQ3R Worksheet Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+          <img src="week3.jpg" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+          <img src="week3again.jpg" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 3 – Lesson 2</strong></td>
+        <td style="padding:10px;">Create a poster titled <b>“Bias Detector Poster”</b> showing 3 signs of bias and 2 tips to avoid it.</td>
+        <td style="padding:10px;">
+          <img src="week3less2.jpg" alt="Bias Detector Poster Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Week 4 -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 4 – Lesson 1</strong></td>
+        <td style="padding:10px;">
+          <img src="week4less1.jpg" alt="Mind Map Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 4 – Lesson 2</strong></td>
+        <td style="padding:10px;">Create a <b>mind map</b> showing the benefits of lists or memory techniques.</td>
+        <td style="padding:10px;">
+          <img src="week4less2.jpg" alt="Mind Map Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Week 5 -->
+<tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+  <td style="padding:10px;"><strong>Week 5 – Lesson 1</strong></td>
+  <td style="padding:10px;">
+    <b>Reflection Sheet</b><br><br>
+
+    <p><b>1. What is your learning style?</b><br>
+    My learning style is visual and kinesthetic — I understand concepts best through diagrams, videos, and hands-on practice.</p>
+
+    <p><b>2. What are my learning strengths?</b></p>
+    <ul style="margin-top:4px;">
+      <li>I am organized and good at managing time.</li>
+      <li>I can easily connect new ideas to real-life situations.</li>
+      <li>I am self-motivated and enjoy independent learning.</li>
+    </ul>
+
+    <p><b>3. What challenges do I face during the learning process?</b></p>
+    <ul style="margin-top:4px;">
+      <li>I sometimes struggle with maintaining focus for long periods.</li>
+      <li>I find it challenging to retain complex theoretical information without visual support.</li>
+      <li>I can get distracted by multitasking or digital devices.</li>
+    </ul>
+
+    <p><b>4. How will I overcome the above challenges?</b></p>
+    <ul style="margin-top:4px;">
+      <li>I will take short, focused study breaks to improve concentration.</li>
+      <li>I will use mind maps, visuals, and examples to strengthen memory.</li>
+      <li>I will set boundaries with digital distractions during study sessions.</li>
+    </ul>
+
+    <p><b>5. What study habits do I aim to develop?</b></p>
+    <ul style="margin-top:4px;">
+      <li>Reviewing notes daily instead of last-minute studying.</li>
+      <li>Setting specific study goals for each session.</li>
+      <li>Using active learning strategies like self-testing and summarizing.</li>
+    </ul>
+
+    <p><b>6. How will I personalize learning?</b></p>
+    <ul style="margin-top:4px;">
+      <li>I will use digital tools and visual aids that match my learning style.</li>
+      <li>I will connect lessons to my personal and career goals for deeper understanding.</li>
+      <li>I will seek feedback regularly to adjust my learning methods and improve outcomes.</li>
+    </ul>
+  </td>
+</tr>
+
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 5 – Lesson 2</strong></td>
+        <td style="padding:10px;">Create a list titled <b>“Study Plan – This Week”</b> using Microsoft To-Do and add a screenshot.</td>
+        <td style="padding:10px;">
+          <img src="week5less2.jpg" alt="Study Plan Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Week 6 -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 6 – Lesson 1</strong></td>
+        <td style="padding:10px;">Write 3 sentences about what you learned from the lesson <b>“Using AI Critically and Ethically in Learning, Bias, and Data Privacy.”</b></td>
+        <td style="padding:10px;">
+          <img src="week6less1.jpg" alt="Week 6 Task Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 6 – Lesson 2</strong></td>
+        <td style="padding:10px;">No task</td>
+      </tr>
+
+      <!-- Week 7 -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 7 – Lesson 1</strong></td>
+        <td style="padding:10px;">Take a picture of your <b>favorite study place</b> and write one or two sentences about what you do before studying.</td>
+        <td style="padding:10px;">
+          <img src="week7less1.jpg" alt="Study Environment Photo" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 7 – Lesson 2</strong></td>
+        <td style="padding:10px;">
+          <img src="week7less2.jpg" alt="Study Environment Photo" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Week 8 -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 8 – Lesson 1</strong></td>
+        <td style="padding:10px;">Create a <b>Time Blocking Schedule</b> from 6:00 AM to 10:00 PM, dividing your day into study, rest, and other activities.</td>
+        <td style="padding:10px;">
+          <img src="week8less1.jpg" alt="Time Blocking Schedule Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>Week 8 – Lesson 2</strong></td>
+        <td style="padding:10px;">Create a <b>Digital Integrity Poster</b> showing your understanding of ethical online behavior.</td>
+        <td style="padding:10px;">
+          <img src="week8less2.jpg" alt="Digital Integrity Poster Screenshot" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+</section>
+
+
+
+<!-- EFFECTIVE LEARNING TECHNIQUES -->
+<section id="techniques" class="card hide" role="tabpanel" aria-hidden="true">
+  <h3>Effective Learning Techniques — C.R.E.A.M.</h3>
+  <p class="muted">This table demonstrates how I apply different learning principles through creativity, reflection, planning, action, and motivation.</p>
+
+  <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+    <thead style="background:#f6f8fa;">
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.08);">
+        <th style="padding:10px; text-align:left; width:18%;">C.R.E.A.M. Aspect</th>
+        <th style="padding:10px; text-align:left; width:45%;">Example</th>
+        <th style="padding:10px; text-align:left; width:37%;">Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Creative -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>C – Creative</strong></td>
+        <td style="padding:10px;">
+          When working on HR case studies, I suggested using AI-based recruitment systems
+          to improve efficiency and fairness.
+        </td>
+        <td style="padding:10px;">
+          <img src="creative.jpg" alt="Creative Evidence - HR Analytics Case Studies" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Reflective -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>R – Reflective</strong></td>
+        <td style="padding:10px;">
+          After each weekly task, I write short reflections about what I learned and
+          how I can apply it in future projects.
+        </td>
+        <td style="padding:10px;">
+          <img src="reflective.jpg" alt="Reflective Evidence - Notes Reflection" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Effective -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>E – Effective</strong></td>
+        <td style="padding:10px;">
+          I use planners and to-do lists to manage assignments and meet deadlines effectively.
+        </td>
+        <td style="padding:10px;">
+          <img src="effective.jpg" alt="Effective Evidence - Planner To-Do List" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Active -->
+      <tr style="border-bottom:1px solid rgba(0,0,0,0.05); vertical-align:top;">
+        <td style="padding:10px;"><strong>A – Active</strong></td>
+        <td style="padding:10px;">
+          During team projects, I share ideas and volunteer to lead parts of the presentation
+          to strengthen my collaboration skills.
+        </td>
+        <td style="padding:10px;">
+          <img src="active.jpg" alt="Active Evidence - Collaboration Skills" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+
+      <!-- Motivated -->
+      <tr style="vertical-align:top;">
+        <td style="padding:10px;"><strong>M – Motivated</strong></td>
+        <td style="padding:10px;">
+          I set a goal to learn about HR analytics tools because I know it will help me
+          in my future job as an HR specialist.
+        </td>
+        <td style="padding:10px;">
+          <img src="motivated.jpg" alt="Motivated Evidence - HR Analytics Tools" style="width:100%; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ACHIEVEMENTS & CERTIFICATES -->
+<section id="achievements" class="card hide" role="tabpanel" aria-hidden="true">
+  <h2 style="text-align:center; font-weight:bold;">ACHIEVEMENTS & CERTIFICATES</h2>
+  <p><b>📜 Certificates of Attendance (LinkedIn Learning Workshops)</b></p>
+
+  <table style="width:100%; border-collapse:collapse; border:1px solid #ccc; margin-top:10px;">
+    <tr style="background-color:#f2f2f2;">
+      <th style="padding:8px; border:1px solid #ccc;">Certificate Title</th>
+      <th style="padding:8px; border:1px solid #ccc;">Platform</th>
+      <th style="padding:8px; border:1px solid #ccc;">Skills Developed</th>
+      <th style="padding:8px; border:1px solid #ccc;">Completion Date</th>
+    </tr>
+
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc;">
+        Certificate of Attendance: <b>“Human Resources Foundations”</b>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc;">LinkedIn Learning</td>
+      <td style="padding:8px; border:1px solid #ccc;">
+        Gained understanding of core HR functions including recruitment, training, and performance management.
+      </td>
+      <td style="padding:8px; border:1px solid #ccc;">August 2024</td>
+    </tr>
+
+    <tr>
+      <td style="padding:8px; border:1px solid #ccc;">
+        Certificate of Attendance: <b>“Emotional Intelligence for Workplace Success”</b>
+      </td>
+      <td style="padding:8px; border:1px solid #ccc;">LinkedIn Learning</td>
+      <td style="padding:8px; border:1px solid #ccc;">
+        Improved awareness of self-management, empathy, and communication for professional development.
+      </td>
+      <td style="padding:8px; border:1px solid #ccc;">October 2024</td>
+    </tr>
+  </table>
+
+  <div style="margin-top:30px;">
+    <h4 style="margin-bottom:10px;">Course Name - Certificate of Attendance: “Human Resources Foundations”</h4>
+    <img src="certificate_hr_foundations.jpg" alt="Human Resources Foundations Certificate" style="width:70%; max-width:500px; display:block; margin:auto; border:1px solid #ccc; border-radius:6px;">
+  </div>
+
+  <div style="margin-top:30px;">
+    <h4 style="margin-bottom:10px;">Course Name - Certificate of Attendance: “Emotional Intelligence for Workplace Success”</h4>
+    <img src="certificate_emotional_intelligence.jpg" alt="Emotional Intelligence for Workplace Success Certificate" style="width:70%; max-width:500px; display:block; margin:auto; border:1px solid #ccc; border-radius:6px;">
+  </div>
+</section>
+
+
+<!-- CONCLUSION -->
+<section id="conclusion" class="card hide" role="tabpanel" aria-hidden="true">
+
+  <!-- Main Heading -->
+  <h2 style="text-align:center; font-weight:bold; margin-bottom:20px;">
+    CONCLUSION
+  </h2>
+
+  <!-- File icon + video filename -->
+  <div style="text-align:center; margin-bottom:10px;">
+    <img src="file_icon_placeholder.jpg" alt="Video File Icon"
+         style="width:60px; height:60px; display:block; margin:0 auto;">
+    <p style="font-size:18px; margin-top:8px;">
+      Hello everyone! This is my reflection video.mp4
+    </p>
+  </div>
+
+  <!-- Small italic text -->
+  <p style="text-align:center; font-style:italic; margin-top:10px; margin-bottom:20px;">
+    The video file has been embedded above.
+  </p>
+
+  <!-- Video Embed Placeholder -->
+  <div style="
+      width:100%; 
+      max-width:900px; 
+      margin:0 auto; 
+      border:1px solid #ccc; 
+      border-radius:10px; 
+      overflow:hidden;
+  ">
+    
+    <video controls style="width:100%; height:auto;">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support embedded videos.
+    </video>
+  </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="card hide" role="tabpanel" aria-hidden="true" style="background-color:#e6f0fa; padding:25px; border-radius:10px;">
+  <h2 style="color:#002b80; font-weight:bold;">Contact us</h2>
+
+  <p style="color:#002b80; font-weight:500;">Contact Form</p>
+
+  <div class="contact-form" style="display:flex; flex-direction:column; gap:12px; max-width:400px;">
+    <input type="text" value="Title: Student Portfolio Submission" readonly style="padding:10px; border-radius:6px; border:1px solid #ccc; background-color:#f9f9f9; color:#333;">
+    <input type="text" value="Name: Summayya Rashed Mohammed" readonly style="padding:10px; border-radius:6px; border:1px solid #ccc; background-color:#f9f9f9; color:#333;">
+    <input type="text" value="Student ID: [Your ID]" readonly style="padding:10px; border-radius:6px; border:1px solid #ccc; background-color:#f9f9f9; color:#333;">
+    <input type="email" value="HCT Email: [yourname@hct.ac.ae]" readonly style="padding:10px; border-radius:6px; border:1px solid #ccc; background-color:#f9f9f9; color:#333;">
+  </div>
+</section>
+      </main>
+
+      <!-- ASIDE -->
+      <aside class="aside" aria-label="Sidebar">
+        <div class="card" style="padding:12px;margin-bottom:12px">
+          <h4 style="margin:0 0 8px 0">Profile Snapshot</h4>
+          <p class="small muted" style="margin:0 0 8px 0">Major: Human Resource Management</p>
+          <p class="small muted" style="margin:0 0 8px 0">Focus: Talent development • HRIS • Employee engagement</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="pill">Teamwork</div>
+            <div class="pill">Communication</div>
+            <div class="pill">Leadership</div>
+          </div>
+        </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Simple tab switching with accessible attributes & history state
+    (function(){
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const sections = Array.from(document.querySelectorAll('main .card'));
+      const main = document.getElementById('main-content');
+
+      function showSection(id, push=true){
+        // Update nav buttons
+        navBtns.forEach(b=>{
+          const target = b.getAttribute('data-target') || b.dataset.target;
+          if (target === id){
+            b.classList.add('active');
+            b.setAttribute('aria-selected','true');
+          } else {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected','false');
+          }
+        });
+        // show/hide sections
+        sections.forEach(s=>{
+          if (s.id === id){
+            s.classList.remove('hide');
+            s.classList.add('show','fade-in');
+            s.setAttribute('aria-hidden','false');
+            s.focus && s.focus();
+          } else {
+            s.classList.add('hide');
+            s.classList.remove('show','fade-in');
+            s.setAttribute('aria-hidden','true');
+          }
+        });
+        // update title
+        document.title = (id.charAt(0).toUpperCase()+id.slice(1)) + " — Your Learning Portfolio";
+        if(push) history.pushState({id}, '', '#' + id);
+      }
+
+      // Attach click listeners
+      navBtns.forEach(b=>{
+        b.addEventListener('click', (e)=>{
+          const t = b.dataset.target;
+          showSection(t, true);
+        });
+      });
+
+      // Clicks from quick links inside page
+      document.querySelectorAll('[data-target]').forEach(el=>{
+        el.addEventListener('click', e=>{
+          const target = el.getAttribute('data-target');
+          if (target) {
+            showSection(target);
+          }
+        });
+      });
+
+      // Handle back/forward and initial hash
+      window.addEventListener('popstate', e=>{
+        const id = (e.state && e.state.id) || location.hash.replace('#','') || 'home';
+        showSection(id, false);
+      });
+
+      // initial load
+      const initial = location.hash.replace('#','') || 'home';
+      // small delay to let everything load
+      window.setTimeout(()=> showSection(initial, false), 50);
+
+      // Contact form (simple UX)
+      window.contactSubmit = function(){
+        const name = document.getElementById('contact-name').value.trim() || 'No name';
+        const email = document.getElementById('contact-email').value.trim() || 'No email';
+        const msg = document.getElementById('contact-message').value.trim() || '(no message)';
+        // This page cannot send mail by itself — prompt user to mail instead
+        alert("Thank you, " + name + "!\\n\\nThis demo does not send messages.\\nPlease email your message to: your-email@example.com\\n\\nMessage preview:\\n" + msg);
+      };
+
+      // Small personalization helper: click top-right meta to edit quickly
+      const studentName = document.getElementById('student-name');
+      const hctId = document.getElementById('hct-id');
+      const course = document.getElementById('course-name');
+      const crn = document.getElementById('crn');
+
+      [studentName,hctId,course,crn].forEach(el=>{
+        el.style.cursor = 'text';
+        el.title = 'Double-click to edit';
+        el.addEventListener('dblclick', function(){
+          const newVal = prompt('Edit this field:', el.textContent);
+          if(newVal !== null) el.textContent = newVal.trim() || el.textContent;
+        });
+      });
+
+      // Accessibility: keyboard nav for tabs
+      document.querySelector('.nav-list').addEventListener('keydown', (e) => {
+        const currentIndex = Array.from(navBtns).findIndex(b=>b.classList.contains('active'));
+        if (e.key === 'ArrowRight') {
+          const next = (currentIndex + 1) % navBtns.length;
+          navBtns[next].focus();
+          navBtns[next].click();
+        } else if (e.key === 'ArrowLeft') {
+          const prev = (currentIndex - 1 + navBtns.length) % navBtns.length;
+          navBtns[prev].focus();
+          navBtns[prev].click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
